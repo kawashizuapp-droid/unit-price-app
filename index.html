@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>買い物単価比較アプリ</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --best: #059669;
+      --best-bg: #ecfdf5;
+      --best-border: #10b981;
+      --text: #1f2937;
+      --sub: #6b7280;
+      --border: #d1d5db;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .search-icon {
+      font-size: 14px;
+      margin-right: 6px;
+      color: var(--sub);
+    }
+    .search-input-wrap input {
+      width: 100%;
+      border: none;
+      padding: 9px 0;
+      font-size: 14px;
+      background: transparent;
+      color: var(--text);
+    }
+    .search-input-wrap input:focus { outline: none; }
+    .search-clear {
+      background: #e5e7eb;
+      border: none;
+      color: #4b5563;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+      z-index: 30;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .search-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-bottom: 1px solid #f3f4f6;
+      background: #fff;
+      text-align: left;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item-name { font-weight: 700; }
+    .search-item-sub { font-size: 12px; color: var(--best); font-weight: 600; }
+    .search-empty {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--sub);
+      text-align: center;
+    }
+    .product-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .prod-tab {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .prod-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .prod-add-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px dashed var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .settings-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prod-title-input {
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-bottom: 2px solid var(--border);
+      padding: 4px 2px;
+      width: 100%;
+      color: var(--text);
+      background: transparent;
+    }
+    .prod-title-input:focus {
+      outline: none;
+      border-bottom-color: var(--primary);
+    }
+    .btn-del-prod {
+      background: none;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      color: var(--sub);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .unit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .unit-chips span {
+      font-size: 12px;
+      color: var(--sub);
+      margin-right: 2px;
+    }
+    .unit-chip {
+      padding: 4px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .unit-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .box-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .box-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .store-card {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .store-card.is-best {
+      border-color: var(--best-border);
+      background: var(--best-bg);
+    }
+    .store-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rank-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #e5e7eb;
+      color: #374151;
+      flex-shrink: 0;
+    }
+    .store-card.is-best .rank-badge {
+      background: var(--best);
+      color: #fff;
+    }
+    .store-name-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+    }
+    .store-name-input {
+      width: 100%;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .store-suggest-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 3px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      z-index: 25;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .store-suggest-item {
+      display: block;
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-bottom: 1px solid #f3f4f6;
+      background: #fff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .store-suggest-item:last-child { border-bottom: none; }
+    .btn-del-store {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 18px;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+    .store-history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .hist-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+    .total-qty-tag {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 8px;
+    }
+    .input-wrap input {
+      width: 100%;
+      border: none;
+      padding: 9px 0;
+      font-size: 16px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text);
+    }
+    .input-wrap input:focus { outline: none; }
+    .input-unit {
+      font-size: 13px;
+      color: var(--sub);
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    .tax-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .tax-btn {
+      padding: 6px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      color: var(--sub);
+      cursor: pointer;
+    }
+    .tax-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .adjust-box {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    .adjust-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mini-field label {
+      display: block;
+      font-size: 11px;
+      color: var(--sub);
+      margin-bottom: 2px;
+    }
+    .mini-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0 6px;
+    }
+    .mini-wrap input {
+      width: 100%;
+      border: none;
+      padding: 6px 0;
+      font-size: 14px;
+      background: transparent;
+    }
+    .mini-wrap input:focus { outline: none; }
+    .mini-wrap span {
+      font-size: 11px;
+      color: var(--sub);
+      flex-shrink: 0;
+    }
+    .result-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      gap: 8px;
+    }
+    .unit-price-main {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .store-card.is-best .unit-price-main {
+      color: var(--best);
+    }
+    .unit-price-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+    .result-sub {
+      text-align: right;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.4;
+    }
+    .diff-text {
+      color: var(--danger);
+      font-weight: 700;
+    }
+    .add-store-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(37,99,235,0.25);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <span>🛒 買い物単価比較</span>
+      <span style="font-size:12px; font-weight:normal; opacity:0.9;">自動保存中</span>
+    </h1>
+  </header>
+
+  <div class="container">
+    <div id="searchBox" class="search-box">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="productSearchInput" type="text" placeholder="商品名を検索してタブへ移動..." oninput="onSearchInput(this.value)" onfocus="onSearchInput(this.value)" />
+        <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" style="display:none;">✕</button>
+      </div>
+      <div id="searchResults" class="search-results" style="display:none;"></div>
+    </div>
+
+    <div id="productBar" class="product-bar"></div>
+    <div id="productSettings" class="settings-card"></div>
+    <div id="storeList"></div>
+    <button class="add-store-btn" onclick="addStore()">＋ お店を追加する</button>
+  </div>
+
+  <script>
+    var STORAGE_KEY = 'unit_price_app_v2';
+
+    var DEFAULT_DATA = {
+      activeProductId: 'p1',
+      products: [
+        {
+          id: 'p1',
+          name: 'オムツ（サンプル）',
+          mode: 'count',
+          unit: '枚',
+          boxMode: true,
+          stores: [
+            { id: 's1', name: 'ドラッグストアA', price: '1100', tax: 'included', qty: '52', packs: '', discPct1: '', discPct2: '', pointPct: '' },
+            { id: 's2', name: 'イオン', price: '6000', tax: 'included', qty: '48', packs: '6', discPct1: '', discPct2: '', pointPct: '' }
+          ]
+        }
+      ]
+    };
+
+    var state = loadState();
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getActiveProduct() {
+      var prod = state.products.find(function(p) { return p.id === state.activeProductId; });
+      if (!prod) {
+        prod = state.products[0];
+        state.activeProductId = prod.id;
+      }
+      return prod;
+    }
+
+    function getSortedStoreNames() {
+      var counts = {};
+      var order = [];
+      state.products.forEach(function(p) {
+        p.stores.forEach(function(s) {
+          var n = String(s.name || '').trim();
+          if (n) {
+            if (!counts[n]) {
+              counts[n] = 0;
+              order.push(n);
+            }
+            counts[n]++;
+          }
+        });
+      });
+      return order.sort(function(a, b) {
+        return counts[b] - counts[a];
+      });
+    }
+
+    function getTotalQty(store, prod) {
+      var q = parseFloat(store.qty);
+      if (!(q > 0)) return 0;
+      if (prod.boxMode) {
+        var packs = parseFloat(store.packs);
+        if (!(packs > 0)) packs = 1;
+        return q * packs;
+      }
+      return q;
+    }
+
+    function calcStore(store, prod) {
+      var price = parseFloat(store.price);
+      var totalQty = getTotalQty(store, prod);
+      if (!(price > 0) || !(totalQty > 0)) {
+        return { valid: false, totalQty: totalQty };
+      }
+      var taxRate = store.tax === 'excluded8' ? 1.08 : store.tax === 'excluded10' ? 1.10 : 1.0;
+      var taxIncluded = price * taxRate;
+
+      var disc1 = Math.max(0, Math.min(100, parseFloat(store.discPct1) || 0));
+      var disc2 = Math.max(0, Math.min(100, parseFloat(store.discPct2) || 0));
+      var pointPct = Math.max(0, parseFloat(store.pointPct) || 0);
+
+      var afterDisc1 = taxIncluded * (1 - disc1 / 100);
+      var payPrice = afterDisc1 * (1 - disc2 / 100);
+      var pointVal = payPrice * (pointPct / 100);
+      var realPrice = Math.max(0, payPrice - pointVal);
+
+      var unitPrice = 0;
+      var perLabel = '';
+      if (prod.mode === 'count') {
+        unitPrice = realPrice / totalQty;
+        perLabel = '円 / 1' + prod.unit;
+      } else {
+        var baseQty = (prod.unit === 'kg' || prod.unit === 'L') ? totalQty * 1000 : totalQty;
+        var baseUnitName = (prod.unit === 'kg' || prod.unit === 'g') ? '100g' : '100ml';
+        unitPrice = realPrice / (baseQty / 100);
+        perLabel = '円 / ' + baseUnitName;
+      }
+
+      return {
+        valid: true,
+        totalQty: totalQty,
+        taxIncluded: Math.round(taxIncluded),
+        realPrice: Math.round(realPrice),
+        unitPrice: unitPrice,
+        perLabel: perLabel
+      };
+    }
+
+    function getBestCalc(prod) {
+      var best = null;
+      prod.stores.forEach(function(s) {
+        var c = calcStore(s, prod);
+        if (c.valid && (!best || c.unitPrice < best.unitPrice)) {
+          best = c;
+        }
+      });
+      return best;
+    }
+
+    function onSearchInput(val) {
+      var clearBtn = document.getElementById('searchClearBtn');
+      var resultsEl = document.getElementById('searchResults');
+      clearBtn.style.display = val ? 'block' : 'none';
+
+      var q = String(val || '').trim().toLowerCase();
+      if (!q) {
+        resultsEl.style.display = 'none';
+        return;
+      }
+
+      var matches = state.products.filter(function(p) {
+        return String(p.name || '').toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (matches.length === 0) {
+        resultsEl.innerHTML = '<div class="search-empty">一致する商品がありません</div>';
+        resultsEl.style.display = 'block';
+        return;
+      }
+
+      var html = '';
+      matches.forEach(function(p) {
+        var best = getBestCalc(p);
+        var subText = best ? ('最安 ' + best.unitPrice.toFixed(3) + best.perLabel) : '未計算';
+        html +=
+          '<button class="search-item" onclick="jumpToProduct(\'' + p.id + '\')">' +
+            '<span class="search-item-name">' + escapeHtml(p.name || '無題') + '</span>' +
+            '<span class="search-item-sub">' + escapeHtml(subText) + '</span>' +
+          '</button>';
+      });
+      resultsEl.innerHTML = html;
+      resultsEl.style.display = 'block';
+    }
+
+    function clearSearch() {
+      var input = document.getElementById('productSearchInput');
+      var clearBtn = document.getElementById('searchClearBtn');
+      var resultsEl = document.getElementById('searchResults');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.style.display = 'none';
+      if (resultsEl) resultsEl.style.display = 'none';
+    }
+
+    function jumpToProduct(id) {
+      state.activeProductId = id;
+      saveState();
+      clearSearch();
+      renderAll();
+      setTimeout(function() {
+        var activeTab = document.querySelector('.prod-tab.active');
+        if (activeTab && activeTab.scrollIntoView) {
+          activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }, 40);
+    }
+
+    function hideAllStoreSuggests() {
+      var lists = document.querySelectorAll('.store-suggest-list');
+      lists.forEach(function(el) { el.style.display = 'none'; });
+    }
+
+    document.addEventListener('click', function(e) {
+      var box = document.getElementById('searchBox');
+      var resultsEl = document.getElementById('searchResults');
+      if (box && resultsEl && !box.contains(e.target)) {
+        resultsEl.style.display = 'none';
+      }
+      if (!e.target.closest || !e.target.closest('.store-name-wrap')) {
+        hideAllStoreSuggests();
+      }
+    });
+
+    function onStoreNameInput(storeId, inputEl) {
+      var prod = getActiveProduct();
+      var st = prod.stores.find(function(s) { return s.id === storeId; });
+      if (!st) return;
+      st.name = inputEl.value;
+      saveState();
+
+      var wrap = inputEl.parentNode;
+      var listEl = wrap ? wrap.querySelector('.store-suggest-list') : null;
+      if (!listEl) return;
+
+      var q = String(inputEl.value || '').trim().toLowerCase();
+      if (!q) {
+        listEl.style.display = 'none';
+        return;
+      }
+
+      var names = getSortedStoreNames();
+      var matches = names.filter(function(name) {
+        return name.toLowerCase().indexOf(q) !== -1 && name.toLowerCase() !== q;
+      });
+
+      if (matches.length === 0) {
+        listEl.style.display = 'none';
+        return;
+      }
+
+      var html = '';
+      matches.forEach(function(name) {
+        html +=
+          '<button type="button" class="store-suggest-item" data-store-id="' + storeId + '" data-name="' + escapeHtml(name) + '" onclick="onPickSuggest(this)">' +
+            escapeHtml(name) +
+          '</button>';
+      });
+      listEl.innerHTML = html;
+      listEl.style.display = 'block';
+    }
+
+    function onPickSuggest(btn) {
+      var storeId = btn.getAttribute('data-store-id');
+      var name = btn.getAttribute('data-name');
+      pickStoreName(storeId, name);
+    }
+
+    function sortStores(prod) {
+      prod.stores.sort(function(a, b) {
+        var ca = calcStore(a, prod);
+        var cb = calcStore(b, prod);
+        if (ca.valid && cb.valid) return ca.unitPrice - cb.unitPrice;
+        if (ca.valid && !cb.valid) return -1;
+        if (!ca.valid && cb.valid) return 1;
+        return 0;
+      });
+    }
+
+    function addProduct() {
+      var id = 'p_' + Date.now();
+      state.products.push({
+        id: id,
+        name: '新しい商品',
+        mode: 'count',
+        unit: '個',
+        boxMode: false,
+        stores: [
+          { id: 's_' + Date.now(), name: '', price: '', tax: 'excluded10', qty: '', packs: '', discPct1: '', discPct2: '', pointPct: '' }
+        ]
+      });
+      state.activeProductId = id;
+      saveState();
+      renderAll();
+      setTimeout(function() {
+        var activeTab = document.querySelector('.prod-tab.active');
+        if (activeTab && activeTab.scrollIntoView) {
+          activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }, 40);
+    }
+
+    function deleteProduct(id) {
+      if (state.products.length <= 1) {
+        alert('最後の1つは削除できません。商品名を書き換えて使ってください。');
+        return;
+      }
+      if (!confirm('この商品の記録を削除しますか？')) return;
+      state.products = state.products.filter(function(p) { return p.id !== id; });
+      state.activeProductId = state.products[0].id;
+      saveState();
+      renderAll();
+    }
+
+    function addStore() {
+      var prod = getActiveProduct();
+      prod.stores.push({
+        id: 's_' + Date.now() + Math.random().toString(36).slice(2, 5),
+        name: '',
+        price: '',
+        tax: 'excluded10',
+        qty: '',
+        packs: '',
+        discPct1: '',
+        discPct2: '',
+        pointPct: ''
+      });
+      saveState();
+      renderAll();
+    }
+
+    function deleteStore(storeId) {
+      var prod = getActiveProduct();
+      prod.stores = prod.stores.filter(function(s) { return s.id !== storeId; });
+      saveState();
+      renderAll();
+    }
+
+    function setMode(mode) {
+      var prod = getActiveProduct();
+      prod.mode = mode;
+      prod.unit = mode === 'count' ? '個' : 'ml';
+      sortStores(prod);
+      saveState();
+      renderAll();
+    }
+
+    function setUnit(unit) {
+      var prod = getActiveProduct();
+      prod.unit = unit;
+      sortStores(prod);
+      saveState();
+      renderAll();
+    }
+
+    function toggleBoxMode(checked) {
+      var prod = getActiveProduct();
+      prod.boxMode = !!checked;
+      sortStores(prod);
+      saveState();
+      renderAll();
+    }
+
+    function setTax(storeId, tax) {
+      var prod = getActiveProduct();
+      var st = prod.stores.find(function(s) { return s.id === storeId; });
+      if (st) st.tax = tax;
+      sortStores(prod);
+      saveState();
+      renderAll();
+    }
+
+    function pickStoreName(storeId, name) {
+      var prod = getActiveProduct();
+      var st = prod.stores.find(function(s) { return s.id === storeId; });
+      if (st) st.name = name;
+      saveState();
+      renderAll();
+    }
+
+    function onFieldInput(storeId, field, value) {
+      var prod = getActiveProduct();
+      var st = prod.stores.find(function(s) { return s.id === storeId; });
+      if (!st) return;
+      st[field] = value;
+      saveState();
+      updateResultsInPlace();
+    }
+
+    function onFieldCommit() {
+      var prod = getActiveProduct();
+      sortStores(prod);
+      saveState();
+      renderStores();
+    }
+    function updateResultsInPlace() {
+      var prod = getActiveProduct();
+      var isBox = !!prod.boxMode;
+      var calcs = prod.stores.map(function(s) { return { id: s.id, calc: calcStore(s, prod) }; });
+      var validUnits = calcs.filter(function(x) { return x.calc.valid; }).map(function(x) { return x.calc.unitPrice; });
+      var minUnit = validUnits.length > 0 ? Math.min.apply(null, validUnits) : null;
+
+      calcs.forEach(function(item) {
+        var card = document.querySelector('[data-store-id="' + item.id + '"]');
+        if (!card) return;
+        var calc = item.calc;
+
+        var totalTag = card.querySelector('.js-total-qty');
+        if (totalTag) {
+          totalTag.textContent = calc.totalQty > 0 ? ('（計 ' + calc.totalQty + prod.unit + '）') : '';
+        }
+
+        var resEl = card.querySelector('.js-result');
+        if (!calc.valid) {
+          card.classList.remove('is-best');
+          resEl.innerHTML = '<div class="unit-price-label">金額と数量を入れると自動計算します</div>';
+          return;
+        }
+        var isBest = minUnit !== null && Math.abs(calc.unitPrice - minUnit) < 0.00001;
+        card.classList.toggle('is-best', isBest);
+        var diff = minUnit !== null ? calc.unitPrice - minUnit : 0;
+        var diffHtml = isBest
+          ? '<span style="color:var(--best); font-weight:800;">👑 最安！</span>'
+          : '<span class="diff-text">+' + diff.toFixed(3) + '円 高い</span>';
+
+        var qtyInfo = isBox ? ('計' + calc.totalQty + prod.unit + '・') : '';
+
+        resEl.innerHTML =
+          '<div>' +
+            '<span class="unit-price-main">' + calc.unitPrice.toFixed(3) + '</span>' +
+            '<span class="unit-price-label">' + calc.perLabel + '</span>' +
+          '</div>' +
+          '<div class="result-sub">' +
+            '<div>' + diffHtml + '</div>' +
+            '<div>' + qtyInfo + '実質 ' + calc.realPrice.toLocaleString() + '円 (税込 ' + calc.taxIncluded.toLocaleString() + '円)</div>' +
+          '</div>';
+      });
+    }
+
+    function renderAll() {
+      var prod = getActiveProduct();
+      sortStores(prod);
+
+      var bar = document.getElementById('productBar');
+      var barHtml = '';
+      state.products.forEach(function(p) {
+        var activeCls = p.id === prod.id ? 'active' : '';
+        barHtml += '<button class="prod-tab ' + activeCls + '" onclick="selectProduct(\'' + p.id + '\')">' + escapeHtml(p.name || '無題') + '</button>';
+      });
+      barHtml += '<button class="prod-add-btn" onclick="addProduct()">＋ 商品追加</button>';
+      bar.innerHTML = barHtml;
+
+      var unitOptions = prod.mode === 'count'
+        ? ['枚', '個']
+        : ['ml', 'g', 'L', 'kg'];
+
+      var unitBtnsHtml = '';
+      unitOptions.forEach(function(u) {
+        var uCls = prod.unit === u ? 'active' : '';
+        unitBtnsHtml += '<button class="unit-chip ' + uCls + '" onclick="setUnit(\'' + u + '\')">' + u + '</button>';
+      });
+
+      var boxOptionHtml =
+        '<label class="box-check-row">' +
+          '<input type="checkbox" ' + (prod.boxMode ? 'checked' : '') + ' onchange="toggleBoxMode(this.checked)" />' +
+          '<span>箱買い・まとめパック比較を使う（1袋・1本の量 × 袋数・本数）</span>' +
+        '</label>';
+
+      document.getElementById('productSettings').innerHTML =
+        '<div class="row-between">' +
+          '<input class="prod-title-input" type="text" value="' + escapeHtml(prod.name) + '" placeholder="商品名（例：洗濯洗剤）" oninput="renameProduct(this.value)" />' +
+          '<button class="btn-del-prod" onclick="deleteProduct(\'' + prod.id + '\')">商品削除</button>' +
+        '</div>' +
+        '<div class="mode-switch">' +
+          '<button class="mode-btn ' + (prod.mode === 'count' ? 'active' : '') + '" onclick="setMode(\'count\')">個数・枚数で比較</button>' +
+          '<button class="mode-btn ' + (prod.mode === 'volume' ? 'active' : '') + '" onclick="setMode(\'volume\')">重さ・容量で比較</button>' +
+        '</div>' +
+        '<div class="unit-chips">' +
+          '<span>単位：</span>' + unitBtnsHtml +
+        '</div>' +
+        boxOptionHtml;
+
+      renderStores();
+    }
+
+    function selectProduct(id) {
+      state.activeProductId = id;
+      saveState();
+      renderAll();
+    }
+
+    function renameProduct(val) {
+      var prod = getActiveProduct();
+      prod.name = val;
+      saveState();
+      var activeTab = document.querySelector('.prod-tab.active');
+      if (activeTab) activeTab.textContent = val || '無題';
+    }
+
+    function renderStores() {
+      var prod = getActiveProduct();
+      var isBox = !!prod.boxMode;
+      var top10 = getSortedStoreNames().slice(0, 10);
+      var listEl = document.getElementById('storeList');
+      var allHtml = '';
+
+      prod.stores.forEach(function(s, idx) {
+        var histHtml = '';
+        if (top10.length > 0) {
+          histHtml += '<div class="store-history">';
+          top10.forEach(function(name) {
+            histHtml += '<button type="button" class="hist-chip" data-store-id="' + s.id + '" data-name="' + escapeHtml(name) + '" onclick="onPickSuggest(this)">' + escapeHtml(name) + '</button>';
+          });
+          histHtml += '</div>';
+        }
+
+        var qtyAreaHtml = '';
+        if (isBox) {
+          qtyAreaHtml =
+            '<div class="field" style="margin-bottom:10px;">' +
+              '<label>値札の金額</label>' +
+              '<div class="input-wrap">' +
+                '<input type="number" inputmode="decimal" value="' + escapeHtml(s.price) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'price\', this.value)" onchange="onFieldCommit()" />' +
+                '<span class="input-unit">円</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="field">' +
+                '<label>1袋・1本あたりの量</label>' +
+                '<div class="input-wrap">' +
+                  '<input type="number" inputmode="decimal" value="' + escapeHtml(s.qty) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'qty\', this.value)" onchange="onFieldCommit()" />' +
+                  '<span class="input-unit">' + escapeHtml(prod.unit) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>袋数・本数・箱数 <span class="js-total-qty total-qty-tag"></span></label>' +
+                '<div class="input-wrap">' +
+                  '<input type="number" inputmode="decimal" value="' + escapeHtml(s.packs || '') + '" placeholder="1（バラ）" oninput="onFieldInput(\'' + s.id + '\', \'packs\', this.value)" onchange="onFieldCommit()" />' +
+                  '<span class="input-unit">袋/本/箱</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          qtyAreaHtml =
+            '<div class="grid-2">' +
+              '<div class="field">' +
+                '<label>値札の金額</label>' +
+                '<div class="input-wrap">' +
+                  '<input type="number" inputmode="decimal" value="' + escapeHtml(s.price) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'price\', this.value)" onchange="onFieldCommit()" />' +
+                  '<span class="input-unit">円</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>内容量・個数</label>' +
+                '<div class="input-wrap">' +
+                  '<input type="number" inputmode="decimal" value="' + escapeHtml(s.qty) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'qty\', this.value)" onchange="onFieldCommit()" />' +
+                  '<span class="input-unit">' + escapeHtml(prod.unit) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        allHtml +=
+          '<div class="store-card" data-store-id="' + s.id + '">' +
+            '<div class="store-header">' +
+              '<span class="rank-badge">' + (idx + 1) + '位</span>' +
+              '<div class="store-name-wrap">' +
+                '<input class="store-name-input" type="text" value="' + escapeHtml(s.name) + '" placeholder="お店の名前（例：スーパーA）" oninput="onStoreNameInput(\'' + s.id + '\', this)" onfocus="onStoreNameInput(\'' + s.id + '\', this)" />' +
+                '<div class="store-suggest-list" style="display:none;"></div>' +
+              '</div>' +
+              '<button class="btn-del-store" onclick="deleteStore(\'' + s.id + '\')" title="削除">✕</button>' +
+            '</div>' +
+            histHtml +
+            qtyAreaHtml +
+            '<div class="tax-group">' +
+              '<button class="tax-btn ' + (s.tax === 'included' ? 'active' : '') + '" onclick="setTax(\'' + s.id + '\', \'included\')">税込</button>' +
+              '<button class="tax-btn ' + (s.tax === 'excluded8' ? 'active' : '') + '" onclick="setTax(\'' + s.id + '\', \'excluded8\')">税抜 (8%)</button>' +
+              '<button class="tax-btn ' + (s.tax === 'excluded10' ? 'active' : '') + '" onclick="setTax(\'' + s.id + '\', \'excluded10\')">税抜 (10%)</button>' +
+            '</div>' +
+            '<div class="adjust-box">' +
+              '<div class="adjust-title">実質価格の調整（使う項目だけ入力）</div>' +
+              '<div class="grid-3">' +
+                '<div class="mini-field">' +
+                  '<label>割引①</label>' +
+                  '<div class="mini-wrap">' +
+                    '<input type="number" inputmode="decimal" value="' + escapeHtml(s.discPct1) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'discPct1\', this.value)" onchange="onFieldCommit()" />' +
+                    '<span>%OFF</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mini-field">' +
+                  '<label>割引②</label>' +
+                  '<div class="mini-wrap">' +
+                    '<input type="number" inputmode="decimal" value="' + escapeHtml(s.discPct2) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'discPct2\', this.value)" onchange="onFieldCommit()" />' +
+                    '<span>%OFF</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mini-field">' +
+                  '<label>還元</label>' +
+                  '<div class="mini-wrap">' +
+                    '<input type="number" inputmode="decimal" value="' + escapeHtml(s.pointPct) + '" placeholder="0" oninput="onFieldInput(\'' + s.id + '\', \'pointPct\', this.value)" onchange="onFieldCommit()" />' +
+                    '<span>%pt</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="result-bar js-result"></div>' +
+          '</div>';
+      });
+
+      listEl.innerHTML = allHtml;
+      updateResultsInPlace();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
