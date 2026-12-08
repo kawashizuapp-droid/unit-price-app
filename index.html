@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>買い物単価比較アプリ</title>
-  <style>
+    <style>
     :root {
       --bg: #f3f5f8;
       --card: #ffffff;
@@ -67,6 +67,7 @@
     }
     .search-input-wrap input {
       width: 100%;
+      min-width: 0;
       border: none;
       padding: 9px 0;
       font-size: 14px;
@@ -176,6 +177,7 @@
       border-bottom: 2px solid var(--border);
       padding: 4px 2px;
       width: 100%;
+      min-width: 0;
       color: var(--text);
       background: transparent;
     }
@@ -299,10 +301,12 @@
     .store-name-wrap {
       position: relative;
       flex: 1;
+      min-width: 0;
       display: flex;
     }
     .store-name-input {
       width: 100%;
+      min-width: 0;
       font-size: 16px;
       font-weight: 700;
       padding: 6px 8px;
@@ -363,9 +367,15 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
     .field label {
       display: block;
@@ -377,6 +387,7 @@
     .total-qty-tag {
       color: var(--primary);
       font-weight: 700;
+      white-space: nowrap;
     }
     .input-wrap {
       display: flex;
@@ -385,9 +396,11 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0 8px;
+      min-width: 0;
     }
     .input-wrap input {
       width: 100%;
+      min-width: 0;
       border: none;
       padding: 9px 0;
       font-size: 16px;
@@ -401,6 +414,7 @@
       color: var(--sub);
       margin-left: 4px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .tax-group {
       display: grid;
@@ -438,8 +452,14 @@
     }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
+    }
+    .mini-field {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
     .mini-field label {
       display: block;
@@ -453,20 +473,25 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0 6px;
+      padding: 0 5px;
+      min-width: 0;
     }
     .mini-wrap input {
       width: 100%;
+      min-width: 0;
       border: none;
       padding: 6px 0;
       font-size: 14px;
       background: transparent;
+      color: var(--text);
     }
     .mini-wrap input:focus { outline: none; }
     .mini-wrap span {
       font-size: 11px;
       color: var(--sub);
       flex-shrink: 0;
+      white-space: nowrap;
+      margin-left: 2px;
     }
     .result-bar {
       display: flex;
@@ -512,6 +537,7 @@
       box-shadow: 0 2px 6px rgba(37,99,235,0.25);
     }
   </style>
+
 </head>
 <body>
   <header>
