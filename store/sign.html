@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>どっちが安い？ 看板画像生成（1024x500）</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      background: #f3f4f6;
+      gap: 20px;
+    }
+    svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    button {
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <svg id="bannerSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1d4ed8" />
+        <stop offset="60%" stop-color="#2563eb" />
+        <stop offset="100%" stop-color="#3b82f6" />
+      </linearGradient>
+    </defs>
+
+    <!-- 背景 -->
+    <rect width="1024" height="500" fill="url(#bg)" />
+    <circle cx="880" cy="80" r="240" fill="#ffffff" opacity="0.06" />
+    <circle cx="120" cy="450" r="180" fill="#ffffff" opacity="0.05" />
+
+    <!-- 左側：タイトルとキャッチコピー -->
+    <rect x="60" y="54" width="230" height="42" rx="21" fill="rgba(255,255,255,0.18)" />
+    <text x="175" y="82" font-size="21" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">🛒 どっちが安い？</text>
+
+    <text x="60" y="164" font-size="38" font-weight="900" fill="#dbeafe" font-family="sans-serif">割引・ポイント・箱買い…</text>
+    <text x="60" y="232" font-size="52" font-weight="900" fill="#ffffff" font-family="sans-serif">結局、</text>
+    <text x="208" y="232" font-size="56" font-weight="900" fill="#fde047" font-family="sans-serif">どっちが安い？</text>
+
+    <text x="60" y="294" font-size="23" font-weight="bold" fill="#ffffff" font-family="sans-serif">税抜・二重割引・還元率も実質単価で3秒判定！</text>
+
+    <!-- 特徴バッジ3つ -->
+    <rect x="60" y="340" width="145" height="46" rx="10" fill="#ffffff" />
+    <text x="132" y="370" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">登録不要</text>
+
+    <rect x="220" y="340" width="155" height="46" rx="10" fill="#ffffff" />
+    <text x="297" y="370" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">お店を保存</text>
+
+    <rect x="390" y="340" width="175" height="46" rx="10" fill="#ffffff" />
+    <text x="477" y="370" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">オフラインOK</text>
+
+    <!-- 右側：結果カードのプレビュー -->
+    <g transform="translate(615, 65)">
+      <!-- 1位カード -->
+      <rect x="0" y="0" width="350" height="195" rx="20" fill="#ecfdf5" stroke="#10b981" stroke-width="6" />
+      <rect x="22" y="20" width="64" height="32" rx="8" fill="#059669" />
+      <text x="54" y="42" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">1位</text>
+      <text x="102" y="44" font-size="24" font-weight="bold" fill="#1f2937" font-family="sans-serif">スーパーA（箱買い）</text>
+      <text x="22" y="88" font-size="18" fill="#4b5563" font-family="sans-serif">税込 6,000円 / 48枚×6袋</text>
+      <line x1="22" y1="108" x2="328" y2="108" stroke="#a7f3d0" stroke-width="2" />
+      <text x="22" y="156" font-size="38" font-weight="900" fill="#059669" font-family="sans-serif">20.833円</text>
+      <text x="195" y="156" font-size="20" font-weight="bold" fill="#4b5563" font-family="sans-serif">/ 1枚</text>
+      <text x="328" y="154" font-size="20" font-weight="bold" fill="#059669" text-anchor="end" font-family="sans-serif">👑 最安！</text>
+
+      <!-- 2位カード -->
+      <rect x="0" y="215" width="350" height="150" rx="20" fill="#ffffff" opacity="0.95" />
+      <rect x="22" y="235" width="64" height="30" rx="8" fill="#e5e7eb" />
+      <text x="54" y="256" font-size="17" font-weight="bold" fill="#374151" text-anchor="middle" font-family="sans-serif">2位</text>
+      <text x="102" y="258" font-size="22" font-weight="bold" fill="#1f2937" font-family="sans-serif">ドラッグストアB</text>
+      <line x1="22" y1="280" x2="328" y2="280" stroke="#e5e7eb" stroke-width="2" />
+      <text x="22" y="325" font-size="30" font-weight="bold" fill="#1f2937" font-family="sans-serif">21.154円</text>
+      <text x="165" y="325" font-size="18" fill="#6b7280" font-family="sans-serif">/ 1枚</text>
+      <text x="328" y="323" font-size="17" font-weight="bold" fill="#dc2626" text-anchor="end" font-family="sans-serif">+0.321円 高い</text>
+    </g>
+  </svg>
+
+  <button onclick="downloadBanner()">1024×500px PNGをダウンロード</button>
+
+  <script>
+    function downloadBanner() {
+      var svg = document.getElementById('bannerSvg');
+      var xml = new XMLSerializer().serializeToString(svg);
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 500;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        var a = document.createElement('a');
+        a.download = 'feature_1024x500.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    }
+  </script>
+</body>
+</html>
