@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>どっちが安い？</title>
-    <style>
+  <style>
     :root {
       --bg: #f3f5f8;
       --card: #ffffff;
@@ -29,7 +29,7 @@
     header {
       background: var(--primary);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -41,6 +41,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-import-top {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
     .container {
       max-width: 600px;
@@ -168,7 +184,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .prod-title-input {
       font-size: 17px;
@@ -185,15 +201,28 @@
       outline: none;
       border-bottom-color: var(--primary);
     }
+    .btn-share-prod {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .btn-del-prod {
       background: none;
       border: 1px solid #fecaca;
       color: var(--danger);
       font-size: 12px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       border-radius: 6px;
       flex-shrink: 0;
       cursor: pointer;
+      white-space: nowrap;
     }
     .mode-switch {
       display: grid;
@@ -282,7 +311,7 @@
     .store-header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 8px;
     }
     .rank-badge {
@@ -342,19 +371,32 @@
       cursor: pointer;
     }
     .store-suggest-item:last-child { border-bottom: none; }
+    .btn-share-store {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .btn-del-store {
       background: none;
       border: none;
       color: #9ca3af;
       font-size: 18px;
-      padding: 4px 6px;
+      padding: 4px 5px;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .store-history {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .hist-chip {
       font-size: 11px;
@@ -365,6 +407,18 @@
       color: #4b5563;
       cursor: pointer;
     }
+    .date-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+  <style>
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -524,6 +578,64 @@
       color: var(--danger);
       font-weight: 700;
     }
+    .history-box {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .history-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 5px;
+    }
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 5px 8px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    .history-date {
+      font-weight: 700;
+      color: #374151;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .history-val {
+      flex: 1;
+      min-width: 0;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .history-del {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 14px;
+      padding: 0 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .history-toggle-btn {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px;
+      border-radius: 6px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
     .add-store-btn {
       width: 100%;
       padding: 13px;
@@ -536,14 +648,67 @@
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(37,99,235,0.25);
     }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 8px 0; }
+    .modal-desc { font-size: 12px; color: var(--sub); margin: 0 0 10px 0; line-height: 1.5; }
+    .modal-textarea {
+      width: 100%;
+      height: 130px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 13px;
+      resize: none;
+      margin-bottom: 10px;
+    }
+    .modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
+    .btn-modal-sub {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modal-main {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
-
 </head>
 <body>
   <header>
     <h1>
-      <span>🛒 買い物単価比較</span>
-      <span style="font-size:12px; font-weight:normal; opacity:0.9;">自動保存中</span>
+      <span>🛒 どっちが安い？</span>
+      <span class="header-right">
+        <span style="font-size:11px; font-weight:normal; opacity:0.9;">自動保存中</span>
+        <button class="btn-import-top" onclick="openImportModal()">📥 データ取込</button>
+      </span>
     </h1>
   </header>
 
@@ -563,9 +728,52 @@
     <button class="add-store-btn" onclick="addStore()">＋ お店を追加する</button>
   </div>
 
+  <div class="modal-bg" id="shareModal" onclick="if(event.target===this) closeModal('shareModal')">
+    <div class="modal-card">
+      <h3 class="modal-title" id="shareModalTitle">LINEなどで共有する</h3>
+      <p class="modal-desc">下の文章をコピーしてLINEに貼り付けて送ってください。受け取った側が「📥 データ取込」に貼り付けると自動で合体します。</p>
+      <textarea class="modal-textarea" id="shareText" readonly></textarea>
+      <div class="modal-btns">
+        <button class="btn-modal-sub" onclick="closeModal('shareModal')">閉じる</button>
+        <button class="btn-modal-sub" onclick="copyShareText()">📋 コピー</button>
+        <button class="btn-modal-main" onclick="nativeShareText()">📤 LINE等に送る</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="importModal" onclick="if(event.target===this) closeModal('importModal')">
+    <div class="modal-card">
+      <h3 class="modal-title">📥 共有データの取り込み</h3>
+      <p class="modal-desc">LINEで届いた共有メッセージを丸ごと貼り付けて「取り込む」を押してください。商品名と店名が完全一致している場合は履歴に自動追記されます。</p>
+      <textarea class="modal-textarea" id="importText" placeholder="ここにLINEのメッセージを貼り付け..."></textarea>
+      <div class="modal-btns">
+        <button class="btn-modal-sub" onclick="closeModal('importModal')">キャンセル</button>
+        <button class="btn-modal-main" onclick="runImport()">取り込む</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     var STORAGE_KEY = 'unit_price_app_v2';
+    var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+    var expandedHistory = {};
 
+    function getTodayStr() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function formatDateJP(dateStr) {
+      if (!dateStr) return '';
+      var parts = String(dateStr).split('-');
+      if (parts.length !== 3) return dateStr;
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      var w = WEEKDAYS[d.getDay()] || '';
+      return Number(parts[1]) + '/' + Number(parts[2]) + '(' + w + ')';
+    }
     var DEFAULT_DATA = {
       activeProductId: 'p1',
       products: [
@@ -576,8 +784,8 @@
           unit: '枚',
           boxMode: true,
           stores: [
-            { id: 's1', name: 'ドラッグストアA', price: '1100', tax: 'included', qty: '52', packs: '', discPct1: '', discPct2: '', pointPct: '' },
-            { id: 's2', name: 'イオン', price: '6000', tax: 'included', qty: '48', packs: '6', discPct1: '', discPct2: '', pointPct: '' }
+            { id: 's1', name: 'ドラッグストアA', updatedAt: getTodayStr(), price: '1100', tax: 'included', qty: '52', packs: '', discPct1: '', discPct2: '', pointPct: '', history: [] },
+            { id: 's2', name: 'イオン', updatedAt: getTodayStr(), price: '6000', tax: 'included', qty: '48', packs: '6', discPct1: '', discPct2: '', pointPct: '', history: [] }
           ]
         }
       ]
@@ -591,6 +799,12 @@
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
+            parsed.products.forEach(function(p) {
+              (p.stores || []).forEach(function(s) {
+                if (!s.updatedAt) s.updatedAt = getTodayStr();
+                if (!Array.isArray(s.history)) s.history = [];
+              });
+            });
             return parsed;
           }
         }
@@ -611,11 +825,12 @@
       return prod;
     }
 
-    function getSortedStoreNames() {
+    function getSortedStoreNames(excludeStoreId) {
       var counts = {};
       var order = [];
       state.products.forEach(function(p) {
         p.stores.forEach(function(s) {
+          if (excludeStoreId && s.id === excludeStoreId) return;
           var n = String(s.name || '').trim();
           if (n) {
             if (!counts[n]) {
@@ -631,29 +846,32 @@
       });
     }
 
-    function getTotalQty(store, prod) {
-      var q = parseFloat(store.qty);
-      if (!(q > 0)) return 0;
-      if (prod.boxMode) {
-        var packs = parseFloat(store.packs);
-        if (!(packs > 0)) packs = 1;
-        return q * packs;
+    function calcRecord(rec, prod) {
+      var price = parseFloat(rec.price);
+      var q = parseFloat(rec.qty);
+      var useBox = (rec.boxMode !== undefined) ? !!rec.boxMode : !!prod.boxMode;
+      var totalQty = 0;
+      if (q > 0) {
+        if (useBox) {
+          var packs = parseFloat(rec.packs);
+          if (!(packs > 0)) packs = 1;
+          totalQty = q * packs;
+        } else {
+          totalQty = q;
+        }
       }
-      return q;
-    }
-
-    function calcStore(store, prod) {
-      var price = parseFloat(store.price);
-      var totalQty = getTotalQty(store, prod);
       if (!(price > 0) || !(totalQty > 0)) {
         return { valid: false, totalQty: totalQty };
       }
-      var taxRate = store.tax === 'excluded8' ? 1.08 : store.tax === 'excluded10' ? 1.10 : 1.0;
+
+      var mode = rec.mode || prod.mode;
+      var unit = rec.unit || prod.unit;
+      var taxRate = rec.tax === 'excluded8' ? 1.08 : rec.tax === 'excluded10' ? 1.10 : 1.0;
       var taxIncluded = price * taxRate;
 
-      var disc1 = Math.max(0, Math.min(100, parseFloat(store.discPct1) || 0));
-      var disc2 = Math.max(0, Math.min(100, parseFloat(store.discPct2) || 0));
-      var pointPct = Math.max(0, parseFloat(store.pointPct) || 0);
+      var disc1 = Math.max(0, Math.min(100, parseFloat(rec.discPct1) || 0));
+      var disc2 = Math.max(0, Math.min(100, parseFloat(rec.discPct2) || 0));
+      var pointPct = Math.max(0, parseFloat(rec.pointPct) || 0);
 
       var afterDisc1 = taxIncluded * (1 - disc1 / 100);
       var payPrice = afterDisc1 * (1 - disc2 / 100);
@@ -662,12 +880,12 @@
 
       var unitPrice = 0;
       var perLabel = '';
-      if (prod.mode === 'count') {
+      if (mode === 'count') {
         unitPrice = realPrice / totalQty;
-        perLabel = '円 / 1' + prod.unit;
+        perLabel = '円 / 1' + unit;
       } else {
-        var baseQty = (prod.unit === 'kg' || prod.unit === 'L') ? totalQty * 1000 : totalQty;
-        var baseUnitName = (prod.unit === 'kg' || prod.unit === 'g') ? '100g' : '100ml';
+        var baseQty = (unit === 'kg' || unit === 'L') ? totalQty * 1000 : totalQty;
+        var baseUnitName = (unit === 'kg' || unit === 'g') ? '100g' : '100ml';
         unitPrice = realPrice / (baseQty / 100);
         perLabel = '円 / ' + baseUnitName;
       }
@@ -675,11 +893,16 @@
       return {
         valid: true,
         totalQty: totalQty,
+        unit: unit,
         taxIncluded: Math.round(taxIncluded),
         realPrice: Math.round(realPrice),
         unitPrice: unitPrice,
         perLabel: perLabel
       };
+    }
+
+    function calcStore(store, prod) {
+      return calcRecord(store, prod);
     }
 
     function getBestCalc(prod) {
@@ -783,7 +1006,7 @@
         return;
       }
 
-      var names = getSortedStoreNames();
+      var names = getSortedStoreNames(storeId);
       var matches = names.filter(function(name) {
         return name.toLowerCase().indexOf(q) !== -1 && name.toLowerCase() !== q;
       });
@@ -810,6 +1033,43 @@
       pickStoreName(storeId, name);
     }
 
+    function rolloverIfNeeded(st, prod) {
+      var today = getTodayStr();
+      if (!st.updatedAt) {
+        st.updatedAt = today;
+        return;
+      }
+      if (st.updatedAt === today) return;
+
+      var oldPrice = parseFloat(st.price);
+      var oldQty = parseFloat(st.qty);
+      if (oldPrice > 0 && oldQty > 0) {
+        if (!Array.isArray(st.history)) st.history = [];
+        var snap = {
+          date: st.updatedAt,
+          price: st.price || '',
+          tax: st.tax || 'included',
+          qty: st.qty || '',
+          packs: st.packs || '',
+          discPct1: st.discPct1 || '',
+          discPct2: st.discPct2 || '',
+          pointPct: st.pointPct || '',
+          mode: prod.mode,
+          unit: prod.unit,
+          boxMode: !!prod.boxMode
+        };
+        var existIdx = st.history.findIndex(function(h) { return h.date === snap.date; });
+        if (existIdx >= 0) {
+          st.history[existIdx] = snap;
+        } else {
+          st.history.unshift(snap);
+        }
+        st.history.sort(function(a, b) {
+          return String(b.date || '').localeCompare(String(a.date || ''));
+        });
+      }
+      st.updatedAt = today;
+    }
     function sortStores(prod) {
       prod.stores.sort(function(a, b) {
         var ca = calcStore(a, prod);
@@ -830,7 +1090,7 @@
         unit: '個',
         boxMode: false,
         stores: [
-          { id: 's_' + Date.now(), name: '', price: '', tax: 'excluded10', qty: '', packs: '', discPct1: '', discPct2: '', pointPct: '' }
+          { id: 's_' + Date.now(), name: '', updatedAt: getTodayStr(), price: '', tax: 'excluded10', qty: '', packs: '', discPct1: '', discPct2: '', pointPct: '', history: [] }
         ]
       });
       state.activeProductId = id;
@@ -861,13 +1121,15 @@
       prod.stores.push({
         id: 's_' + Date.now() + Math.random().toString(36).slice(2, 5),
         name: '',
+        updatedAt: getTodayStr(),
         price: '',
         tax: 'excluded10',
         qty: '',
         packs: '',
         discPct1: '',
         discPct2: '',
-        pointPct: ''
+        pointPct: '',
+        history: []
       });
       saveState();
       renderAll();
@@ -908,7 +1170,10 @@
     function setTax(storeId, tax) {
       var prod = getActiveProduct();
       var st = prod.stores.find(function(s) { return s.id === storeId; });
-      if (st) st.tax = tax;
+      if (st) {
+        rolloverIfNeeded(st, prod);
+        st.tax = tax;
+      }
       sortStores(prod);
       saveState();
       renderAll();
@@ -926,6 +1191,7 @@
       var prod = getActiveProduct();
       var st = prod.stores.find(function(s) { return s.id === storeId; });
       if (!st) return;
+      rolloverIfNeeded(st, prod);
       st[field] = value;
       saveState();
       updateResultsInPlace();
@@ -937,10 +1203,56 @@
       saveState();
       renderStores();
     }
+
+    function buildHistoryHtml(s, prod) {
+      var hist = Array.isArray(s.history) ? s.history.filter(function(h) {
+        return parseFloat(h.price) > 0 && parseFloat(h.qty) > 0;
+      }) : [];
+      if (hist.length === 0) return '';
+
+      var isExp = !!expandedHistory[s.id];
+      var visible = isExp ? hist : hist.slice(0, 2);
+      var rows = '';
+      visible.forEach(function(h, idx) {
+        var c = calcRecord(h, prod);
+        var summary = c.valid
+          ? (c.unitPrice.toFixed(3) + c.perLabel + '（実質' + c.realPrice.toLocaleString() + '円）')
+          : (h.price + '円 / ' + h.qty + (h.unit || prod.unit));
+        rows +=
+          '<div class="history-row">' +
+            '<span class="history-date">' + escapeHtml(formatDateJP(h.date)) + '</span>' +
+            '<span class="history-val">' + escapeHtml(summary) + '</span>' +
+            '<button type="button" class="history-del" onclick="deleteHistoryItem(\'' + s.id + '\', ' + idx + ')" title="この履歴を削除">✕</button>' +
+          '</div>';
+      });
+
+      var hiddenCount = hist.length - 2;
+      var toggleBtn = hiddenCount > 0
+        ? '<button type="button" class="history-toggle-btn" onclick="toggleHistory(\'' + s.id + '\')">' +
+            (isExp ? '履歴を閉じる ▲' : '過去の履歴をもっと見る（あと' + hiddenCount + '件）▼') +
+          '</button>'
+        : '';
+
+      return '<div class="history-title">📅 過去の価格履歴</div>' + rows + toggleBtn;
+    }
+
+    function toggleHistory(storeId) {
+      expandedHistory[storeId] = !expandedHistory[storeId];
+      renderStores();
+    }
+
+    function deleteHistoryItem(storeId, idx) {
+      var prod = getActiveProduct();
+      var st = prod.stores.find(function(s) { return s.id === storeId; });
+      if (!st || !Array.isArray(st.history)) return;
+      st.history.splice(idx, 1);
+      saveState();
+      renderStores();
+    }
     function updateResultsInPlace() {
       var prod = getActiveProduct();
       var isBox = !!prod.boxMode;
-      var calcs = prod.stores.map(function(s) { return { id: s.id, calc: calcStore(s, prod) }; });
+      var calcs = prod.stores.map(function(s) { return { id: s.id, store: s, calc: calcStore(s, prod) }; });
       var validUnits = calcs.filter(function(x) { return x.calc.valid; }).map(function(x) { return x.calc.unitPrice; });
       var minUnit = validUnits.length > 0 ? Math.min.apply(null, validUnits) : null;
 
@@ -948,6 +1260,18 @@
         var card = document.querySelector('[data-store-id="' + item.id + '"]');
         if (!card) return;
         var calc = item.calc;
+
+        var dateTag = card.querySelector('.js-date-pill');
+        if (dateTag) {
+          dateTag.textContent = '記録日: ' + formatDateJP(item.store.updatedAt || getTodayStr());
+        }
+
+        var histBox = card.querySelector('.js-history-box');
+        if (histBox) {
+          var hHtml = buildHistoryHtml(item.store, prod);
+          histBox.innerHTML = hHtml;
+          histBox.style.display = hHtml ? 'block' : 'none';
+        }
 
         var totalTag = card.querySelector('.js-total-qty');
         if (totalTag) {
@@ -1013,6 +1337,7 @@
       document.getElementById('productSettings').innerHTML =
         '<div class="row-between">' +
           '<input class="prod-title-input" type="text" value="' + escapeHtml(prod.name) + '" placeholder="商品名（例：洗濯洗剤）" oninput="renameProduct(this.value)" />' +
+          '<button class="btn-share-prod" onclick="shareProduct()">📤 商品共有</button>' +
           '<button class="btn-del-prod" onclick="deleteProduct(\'' + prod.id + '\')">商品削除</button>' +
         '</div>' +
         '<div class="mode-switch">' +
@@ -1040,7 +1365,6 @@
       var activeTab = document.querySelector('.prod-tab.active');
       if (activeTab) activeTab.textContent = val || '無題';
     }
-
     function renderStores() {
       var prod = getActiveProduct();
       var isBox = !!prod.boxMode;
@@ -1049,13 +1373,13 @@
       var allHtml = '';
 
       prod.stores.forEach(function(s, idx) {
-        var histHtml = '';
+        var histChipsHtml = '';
         if (top10.length > 0) {
-          histHtml += '<div class="store-history">';
+          histChipsHtml += '<div class="store-history">';
           top10.forEach(function(name) {
-            histHtml += '<button type="button" class="hist-chip" data-store-id="' + s.id + '" data-name="' + escapeHtml(name) + '" onclick="onPickSuggest(this)">' + escapeHtml(name) + '</button>';
+            histChipsHtml += '<button type="button" class="hist-chip" data-store-id="' + s.id + '" data-name="' + escapeHtml(name) + '" onclick="onPickSuggest(this)">' + escapeHtml(name) + '</button>';
           });
-          histHtml += '</div>';
+          histChipsHtml += '</div>';
         }
 
         var qtyAreaHtml = '';
@@ -1104,17 +1428,21 @@
             '</div>';
         }
 
+        var priceHistHtml = buildHistoryHtml(s, prod);
+
         allHtml +=
           '<div class="store-card" data-store-id="' + s.id + '">' +
             '<div class="store-header">' +
               '<span class="rank-badge">' + (idx + 1) + '位</span>' +
               '<div class="store-name-wrap">' +
-                '<input class="store-name-input" type="text" value="' + escapeHtml(s.name) + '" placeholder="お店の名前（例：スーパーA）" oninput="onStoreNameInput(\'' + s.id + '\', this)" onfocus="onStoreNameInput(\'' + s.id + '\', this)" />' +
+                '<input class="store-name-input" type="text" value="' + escapeHtml(s.name) + '" placeholder="お店の名前（例：スーパーA）" oninput="onStoreNameInput(\'' + s.id + '\', this)" onfocus="onStoreNameInput(\'' + s.id + '\', this)" onchange="renderStores()" />' +
                 '<div class="store-suggest-list" style="display:none;"></div>' +
               '</div>' +
-              '<button class="btn-del-store" onclick="deleteStore(\'' + s.id + '\')" title="削除">✕</button>' +
+              '<button type="button" class="btn-share-store" onclick="shareStore(\'' + s.id + '\')">共有</button>' +
+              '<button type="button" class="btn-del-store" onclick="deleteStore(\'' + s.id + '\')" title="削除">✕</button>' +
             '</div>' +
-            histHtml +
+            histChipsHtml +
+            '<div class="date-pill js-date-pill">記録日: ' + escapeHtml(formatDateJP(s.updatedAt || getTodayStr())) + '</div>' +
             qtyAreaHtml +
             '<div class="tax-group">' +
               '<button class="tax-btn ' + (s.tax === 'included' ? 'active' : '') + '" onclick="setTax(\'' + s.id + '\', \'included\')">税込</button>' +
@@ -1148,11 +1476,243 @@
               '</div>' +
             '</div>' +
             '<div class="result-bar js-result"></div>' +
+            '<div class="history-box js-history-box" style="display:' + (priceHistHtml ? 'block' : 'none') + ';">' + priceHistHtml + '</div>' +
           '</div>';
       });
 
       listEl.innerHTML = allHtml;
       updateResultsInPlace();
+    }
+    function encodePayload(obj) {
+      var str = JSON.stringify(obj);
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function decodePayload(code) {
+      var str = decodeURIComponent(escape(atob(code)));
+      return JSON.parse(str);
+    }
+
+    function buildShareMessage(prod, targetStores) {
+      var payload = {
+        v: 2,
+        productName: String(prod.name || '').trim(),
+        mode: prod.mode,
+        unit: prod.unit,
+        boxMode: !!prod.boxMode,
+        stores: targetStores.map(function(s) {
+          var records = [];
+          if (parseFloat(s.price) > 0 && parseFloat(s.qty) > 0) {
+            records.push({
+              date: s.updatedAt || getTodayStr(),
+              price: s.price || '',
+              tax: s.tax || 'included',
+              qty: s.qty || '',
+              packs: s.packs || '',
+              discPct1: s.discPct1 || '',
+              discPct2: s.discPct2 || '',
+              pointPct: s.pointPct || '',
+              mode: prod.mode,
+              unit: prod.unit,
+              boxMode: !!prod.boxMode
+            });
+          }
+          if (Array.isArray(s.history)) {
+            s.history.forEach(function(h) {
+              if (parseFloat(h.price) > 0 && parseFloat(h.qty) > 0) {
+                records.push(h);
+              }
+            });
+          }
+          return {
+            name: String(s.name || '').trim(),
+            records: records
+          };
+        })
+      };
+
+      var lines = ['【どっちが安い？ 共有データ】', '商品：' + (payload.productName || '名称未設定')];
+      payload.stores.forEach(function(st) {
+        var top = st.records[0];
+        if (top) {
+          var c = calcRecord(top, prod);
+          if (c.valid) {
+            lines.push('・' + (st.name || 'お店') + '：' + c.unitPrice.toFixed(3) + c.perLabel + '（' + formatDateJP(top.date) + ' 実質' + c.realPrice.toLocaleString() + '円）');
+          }
+        }
+      });
+      lines.push('');
+      lines.push('※このメッセージ全体をコピーして、アプリの「📥 データ取込」に貼り付けてください');
+      lines.push('[DOCHIRA_DATA:' + encodePayload(payload) + ']');
+      return lines.join('\n');
+    }
+
+    function shareProduct() {
+      var prod = getActiveProduct();
+      var msg = buildShareMessage(prod, prod.stores);
+      document.getElementById('shareModalTitle').textContent = '📤「' + prod.name + '」を丸ごと共有';
+      document.getElementById('shareText').value = msg;
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function shareStore(storeId) {
+      var prod = getActiveProduct();
+      var store = prod.stores.find(function(s) { return s.id === storeId; });
+      if (!store) return;
+      var msg = buildShareMessage(prod, [store]);
+      document.getElementById('shareModalTitle').textContent = '📤「' + (store.name || 'このお店') + '」の価格を共有';
+      document.getElementById('shareText').value = msg;
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function copyShareText() {
+      var ta = document.getElementById('shareText');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        alert('コピーしました！LINEに貼り付けて送ってください。');
+      } catch (e) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(ta.value).then(function() { alert('コピーしました！'); });
+        }
+      }
+    }
+
+    function nativeShareText() {
+      var text = document.getElementById('shareText').value;
+      if (navigator.share) {
+        navigator.share({ text: text }).catch(function() {});
+      } else {
+        copyShareText();
+      }
+    }
+
+    function openImportModal() {
+      document.getElementById('importText').value = '';
+      document.getElementById('importModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function runImport() {
+      var raw = document.getElementById('importText').value || '';
+      var match = raw.match(/\[DOCHIRA_DATA:([A-Za-z0-9+/=]+)\]/);
+      if (!match) {
+        alert('共有データが見つかりませんでした。[DOCHIRA_DATA:...] を含むメッセージを丸ごと貼り付けてください。');
+        return;
+      }
+      try {
+        var data = decodePayload(match[1]);
+        if (!data || !Array.isArray(data.stores)) throw new Error('invalid');
+
+        var pName = String(data.productName || '').trim() || '共有された商品';
+        var targetProd = state.products.find(function(p) { return String(p.name || '').trim() === pName; });
+        var isNewProd = false;
+
+        if (!targetProd) {
+          targetProd = {
+            id: 'p_' + Date.now(),
+            name: pName,
+            mode: data.mode || 'count',
+            unit: data.unit || '個',
+            boxMode: !!data.boxMode,
+            stores: []
+          };
+          state.products.push(targetProd);
+          isNewProd = true;
+        }
+
+        var appendedStores = 0;
+        var addedStores = 0;
+
+        data.stores.forEach(function(impStore) {
+          var sName = String(impStore.name || '').trim();
+          var impRecs = (impStore.records || []).filter(function(r) {
+            return parseFloat(r.price) > 0 && parseFloat(r.qty) > 0;
+          });
+          if (impRecs.length === 0) return;
+
+          var existingStore = sName
+            ? targetProd.stores.find(function(s) { return String(s.name || '').trim() === sName; })
+            : null;
+
+          if (existingStore) {
+            var mapByDate = {};
+            if (parseFloat(existingStore.price) > 0 && parseFloat(existingStore.qty) > 0) {
+              mapByDate[existingStore.updatedAt || getTodayStr()] = {
+                date: existingStore.updatedAt || getTodayStr(),
+                price: existingStore.price,
+                tax: existingStore.tax,
+                qty: existingStore.qty,
+                packs: existingStore.packs || '',
+                discPct1: existingStore.discPct1 || '',
+                discPct2: existingStore.discPct2 || '',
+                pointPct: existingStore.pointPct || '',
+                mode: targetProd.mode,
+                unit: targetProd.unit,
+                boxMode: !!targetProd.boxMode
+              };
+            }
+            (existingStore.history || []).forEach(function(h) {
+              mapByDate[h.date] = h;
+            });
+            impRecs.forEach(function(r) {
+              mapByDate[r.date || getTodayStr()] = r;
+            });
+
+            var merged = Object.keys(mapByDate).map(function(k) { return mapByDate[k]; });
+            merged.sort(function(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+
+            var newest = merged[0];
+            existingStore.updatedAt = newest.date;
+            existingStore.price = newest.price;
+            existingStore.tax = newest.tax;
+            existingStore.qty = newest.qty;
+            existingStore.packs = newest.packs || '';
+            existingStore.discPct1 = newest.discPct1 || '';
+            existingStore.discPct2 = newest.discPct2 || '';
+            existingStore.pointPct = newest.pointPct || '';
+            existingStore.history = merged.slice(1);
+            appendedStores++;
+          } else {
+            impRecs.sort(function(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+            var first = impRecs[0];
+            if (targetProd.stores.length === 1 && !targetProd.stores[0].name && !targetProd.stores[0].price && !targetProd.stores[0].qty) {
+              targetProd.stores = [];
+            }
+            targetProd.stores.push({
+              id: 's_' + Date.now() + Math.random().toString(36).slice(2, 5),
+              name: sName || '共有のお店',
+              updatedAt: first.date || getTodayStr(),
+              price: first.price,
+              tax: first.tax || 'included',
+              qty: first.qty,
+              packs: first.packs || '',
+              discPct1: first.discPct1 || '',
+              discPct2: first.discPct2 || '',
+              pointPct: first.pointPct || '',
+              history: impRecs.slice(1)
+            });
+            addedStores++;
+          }
+        });
+
+        state.activeProductId = targetProd.id;
+        saveState();
+        closeModal('importModal');
+        renderAll();
+
+        var msgParts = [];
+        if (isNewProd) msgParts.push('新しい商品「' + pName + '」を作成しました');
+        if (appendedStores > 0) msgParts.push('一致した' + appendedStores + '店舗の履歴に追記しました');
+        if (addedStores > 0) msgParts.push('新しい' + addedStores + '店舗を追加しました');
+        alert('取り込み完了！\n' + (msgParts.join('\n') || '最新の状態を反映しました'));
+      } catch (e) {
+        alert('データの読み取りに失敗しました。メッセージが途中で切れていないか確認してください。');
+      }
     }
 
     function escapeHtml(str) {
